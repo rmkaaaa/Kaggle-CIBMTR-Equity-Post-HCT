@@ -1,0 +1,16 @@
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from sklearn.ensemble import HistGradientBoostingRegressor
+from sklearn.model_selection import train_test_split
+
+DATA = Path("data")
+SEED = 51
+
+
+def read(name):
+    df = pd.read_csv(DATA / f"{name}.csv")
+    if not df.ID.is_unique:
+        raise ValueError("Duplicate ID")
+    return df
