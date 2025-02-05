@@ -21,3 +21,8 @@ def validate(df):
         raise ValueError("Invalid outcome")
     if df.race_group.isna().any():
         raise ValueError("Missing evaluation group")
+
+
+def split(df):
+    keys = df.race_group + ":" + df.efs.astype(str)
+    return train_test_split(df, test_size=.2, random_state=SEED, stratify=keys)
