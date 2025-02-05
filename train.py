@@ -26,3 +26,9 @@ def validate(df):
 def split(df):
     keys = df.race_group + ":" + df.efs.astype(str)
     return train_test_split(df, test_size=.2, random_state=SEED, stratify=keys)
+
+
+def comparable(time, event):
+    a = time[:, None]
+    b = time[None, :]
+    return event[:, None] & ((a < b) | ((a == b) & ~event[None, :]))
