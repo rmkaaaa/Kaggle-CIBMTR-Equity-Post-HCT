@@ -41,3 +41,8 @@ def concordance(df, risk):
     i, j = np.nonzero(mask)
     r = np.asarray(risk)
     return np.mean((r[i] > r[j]) + .5 * (r[i] == r[j]))
+
+
+def grouped(df, risk):
+    groups = df.assign(risk=np.asarray(risk)).groupby("race_group")
+    return pd.Series({key: concordance(g, g.risk) for key, g in groups})
