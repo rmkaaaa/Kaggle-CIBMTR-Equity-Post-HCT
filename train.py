@@ -32,3 +32,12 @@ def comparable(time, event):
     a = time[:, None]
     b = time[None, :]
     return event[:, None] & ((a < b) | ((a == b) & ~event[None, :]))
+
+
+def concordance(df, risk):
+    mask = comparable(df.efs_time.to_numpy(), df.efs.to_numpy(bool))
+    if not mask.any():
+        raise ValueError("No comparable pairs")
+    i, j = np.nonzero(mask)
+    r = np.asarray(risk)
+    return np.mean((r[i] > r[j]) + .5 * (r[i] == r[j]))
