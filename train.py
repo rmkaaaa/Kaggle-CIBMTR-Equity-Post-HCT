@@ -50,3 +50,9 @@ def grouped(df, risk):
 
 def metric(scores):
     return scores.mean() - scores.std(ddof=0)
+
+
+def hazard(df):
+    counts = df.groupby("efs_time").efs.agg(["size", "sum"])
+    at_risk = counts["size"][::-1].cumsum()[::-1]
+    return (counts["sum"] / at_risk).cumsum()
