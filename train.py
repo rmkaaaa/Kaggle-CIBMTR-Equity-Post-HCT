@@ -46,3 +46,7 @@ def concordance(df, risk):
 def grouped(df, risk):
     groups = df.assign(risk=np.asarray(risk)).groupby("race_group")
     return pd.Series({key: concordance(g, g.risk) for key, g in groups})
+
+
+def metric(scores):
+    return scores.mean() - scores.std(ddof=0)
