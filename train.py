@@ -56,3 +56,7 @@ def hazard(df):
     counts = df.groupby("efs_time").efs.agg(["size", "sum"])
     at_risk = counts["size"][::-1].cumsum()[::-1]
     return (counts["sum"] / at_risk).cumsum()
+
+
+def target(df):
+    return -df.efs_time.map(hazard(df))
