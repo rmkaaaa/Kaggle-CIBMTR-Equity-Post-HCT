@@ -60,3 +60,8 @@ def hazard(df):
 
 def target(df):
     return -df.efs_time.map(hazard(df))
+
+
+def features(df):
+    return df.drop(columns=["ID", "efs", "efs_time", "race_group", "ethnicity"],
+                   errors="ignore").copy()
