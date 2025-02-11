@@ -65,3 +65,14 @@ def target(df):
 def features(df):
     return df.drop(columns=["ID", "efs", "efs_time", "race_group", "ethnicity"],
                    errors="ignore").copy()
+
+
+def encode(train, future):
+    x, z = features(train), features(future)
+    cats = list(x.select_dtypes("object"))
+    for col in cats:
+        labels = x[col].dropna().unique()
+        for frame in (x, z):
+            codes = pd.Categorical(frame[col], categories=labels).codes
+            frame[col] = np.where(codes < 0, np.nan, codes)
+    return x, z, cats
