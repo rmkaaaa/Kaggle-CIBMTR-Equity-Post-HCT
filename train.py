@@ -76,3 +76,11 @@ def encode(train, future):
             codes = pd.Categorical(frame[col], categories=labels).codes
             frame[col] = np.where(codes < 0, np.nan, codes)
     return x, z, cats
+
+
+def fit(x, y, z, cats, leaves=12):
+    model = HistGradientBoostingRegressor(categorical_features=cats, max_iter=140,
+                                          learning_rate=.06, max_leaf_nodes=leaves,
+                                          min_samples_leaf=45, l2_regularization=6,
+                                          early_stopping=False, random_state=SEED)
+    return model.fit(x, y).predict(z)
