@@ -84,3 +84,8 @@ def fit(x, y, z, cats, leaves=12):
                                           min_samples_leaf=45, l2_regularization=6,
                                           early_stopping=False, random_state=SEED)
     return model.fit(x, y).predict(z)
+
+
+def candidates(train, future):
+    yield "constant", np.zeros(len(future))
+    yield "age", future.age_at_hct.fillna(train.age_at_hct.median()).to_numpy()
