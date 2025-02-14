@@ -89,3 +89,6 @@ def fit(x, y, z, cats, leaves=12):
 def candidates(train, future):
     yield "constant", np.zeros(len(future))
     yield "age", future.age_at_hct.fillna(train.age_at_hct.median()).to_numpy()
+    x, z, cats = encode(train, future)
+    binary = fit(x, train.efs, z, cats)
+    yield "event", binary
