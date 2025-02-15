@@ -92,3 +92,6 @@ def candidates(train, future):
     x, z, cats = encode(train, future)
     binary = fit(x, train.efs, z, cats)
     yield "event", binary
+    y = target(train)
+    shallow = fit(x, y, z, cats)
+    yield "hazard", shallow
