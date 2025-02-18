@@ -97,3 +97,5 @@ def candidates(train, future):
     yield "hazard", shallow
     deep = fit(x, y, z, cats, leaves=24)
     yield "wide", deep
+    ranks = pd.DataFrame(dict(binary=binary, shallow=shallow, deep=deep)).rank(pct=True)
+    yield "blend", ranks.mean(axis=1).to_numpy()
