@@ -99,3 +99,11 @@ def candidates(train, future):
     yield "wide", deep
     ranks = pd.DataFrame(dict(binary=binary, shallow=shallow, deep=deep)).rank(pct=True)
     yield "blend", ranks.mean(axis=1).to_numpy()
+
+
+def evaluate(train, valid):
+    results = {key: grouped(valid, pred) for key, pred in candidates(train, valid)}
+    groups = pd.DataFrame(results)
+    summary = pd.DataFrame({"mean": groups.mean(), "std": groups.std(ddof=0),
+                            "score": groups.apply(metric)})
+    return groups, summary
