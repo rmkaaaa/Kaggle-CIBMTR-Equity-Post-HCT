@@ -107,3 +107,11 @@ def evaluate(train, valid):
     summary = pd.DataFrame({"mean": groups.mean(), "std": groups.std(ddof=0),
                             "score": groups.apply(metric)})
     return groups, summary
+
+
+def submit(test, pred):
+    sample = read("sample_submission")
+    if not sample.ID.equals(test.ID) or not np.isfinite(pred).all():
+        raise ValueError("Invalid IDs or risk scores")
+    sample["prediction"] = pred
+    sample.to_csv("submission.csv", index=False)
