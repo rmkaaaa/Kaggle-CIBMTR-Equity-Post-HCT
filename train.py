@@ -115,3 +115,18 @@ def submit(test, pred):
         raise ValueError("Invalid IDs or risk scores")
     sample["prediction"] = pred
     sample.to_csv("submission.csv", index=False)
+
+
+def main():
+    df, test = read("train"), read("test")
+    validate(df)
+    groups, scores = evaluate(*split(df))
+    groups.to_csv("groups.csv", float_format="%.6f")
+    scores.to_csv("scores.csv", float_format="%.6f")
+    best = scores.score.idxmax()
+    print(scores, best)
+    submit(test, next(p for key, p in candidates(df, test) if key == best))
+
+
+if __name__ == "__main__":
+    main()
