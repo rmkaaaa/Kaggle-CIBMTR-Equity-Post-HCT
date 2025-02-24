@@ -1,0 +1,12 @@
+import unittest
+
+import pandas as pd
+import train as t
+
+
+class RankingTests(unittest.TestCase):
+    def setUp(self):
+        self.df = pd.DataFrame(dict(efs=[1, 0, 1], efs_time=[1, 2, 3]))
+
+    def test_direction(self):
+        self.assertEqual(t.concordance(self.df, [3, 2, 1]), 1)
