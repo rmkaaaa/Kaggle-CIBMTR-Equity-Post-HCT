@@ -10,3 +10,6 @@ class RankingTests(unittest.TestCase):
 
     def test_direction(self):
         self.assertEqual(t.concordance(self.df, [3, 2, 1]), 1)
+
+    def test_ties(self):
+        self.assertEqual(t.concordance(self.df, [1, 1, 1]), .5)
