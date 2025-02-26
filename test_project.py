@@ -16,3 +16,7 @@ class RankingTests(unittest.TestCase):
 
     def test_censor(self):
         self.assertEqual(t.concordance(self.df, [3, 1, 2]), 1)
+
+    def test_equal_time(self):
+        df = self.df.iloc[:2].assign(efs_time=1)
+        self.assertEqual(t.concordance(df, [2, 1]), 1)
