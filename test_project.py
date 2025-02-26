@@ -13,3 +13,6 @@ class RankingTests(unittest.TestCase):
 
     def test_ties(self):
         self.assertEqual(t.concordance(self.df, [1, 1, 1]), .5)
+
+    def test_censor(self):
+        self.assertEqual(t.concordance(self.df, [3, 1, 2]), 1)
