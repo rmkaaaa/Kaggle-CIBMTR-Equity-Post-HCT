@@ -27,3 +27,6 @@ class RankingTests(unittest.TestCase):
 
     def test_hazard(self):
         self.assertAlmostEqual(t.hazard(self.df).iloc[-1], 4 / 3)
+
+    def test_metric(self):
+        self.assertAlmostEqual(t.metric(pd.Series([.6, .8])), .6)
