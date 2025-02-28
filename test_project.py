@@ -24,3 +24,6 @@ class RankingTests(unittest.TestCase):
     def test_no_events(self):
         with self.assertRaises(ValueError):
             t.concordance(self.df.assign(efs=0), [1, 2, 3])
+
+    def test_hazard(self):
+        self.assertAlmostEqual(t.hazard(self.df).iloc[-1], 4 / 3)
