@@ -20,3 +20,7 @@ class RankingTests(unittest.TestCase):
     def test_equal_time(self):
         df = self.df.iloc[:2].assign(efs_time=1)
         self.assertEqual(t.concordance(df, [2, 1]), 1)
+
+    def test_no_events(self):
+        with self.assertRaises(ValueError):
+            t.concordance(self.df.assign(efs=0), [1, 2, 3])
