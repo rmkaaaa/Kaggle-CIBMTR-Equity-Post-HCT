@@ -34,3 +34,8 @@ class RankingTests(unittest.TestCase):
     def test_features(self):
         df = self.df.assign(ID=1, age=10, race_group="g", ethnicity="e")
         self.assertEqual(list(t.features(df)), ["age"])
+
+    def test_submission(self):
+        result = pd.read_csv("submission.csv")
+        self.assertTrue(result.ID.equals(t.read("test").ID))
+        self.assertTrue(result.prediction.between(0, 1).all())
