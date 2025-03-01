@@ -30,3 +30,7 @@ class RankingTests(unittest.TestCase):
 
     def test_metric(self):
         self.assertAlmostEqual(t.metric(pd.Series([.6, .8])), .6)
+
+    def test_features(self):
+        df = self.df.assign(ID=1, age=10, race_group="g", ethnicity="e")
+        self.assertEqual(list(t.features(df)), ["age"])
