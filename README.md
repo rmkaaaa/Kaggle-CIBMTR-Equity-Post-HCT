@@ -25,4 +25,17 @@ The Nelson–Aalen curve is estimated on fitting rows only. Its negative value a
 
 **Итог.** Средний ранг трёх моделей дал лучший результат на отложенной части. Открытый тест содержит три строки и проверяет только формат файла. Сравнение групп не доказывает справедливость модели.
 
+## Reproduce
+
+Place train.csv, test.csv, data_dictionary.csv, sample_submission.csv under `data/`. From the repository root, use Python 3.12 in a fresh virtual environment.
+
+```sh
+python -m pip install -r requirements.txt
+shasum -a 256 -c inputs.sha256
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 python train.py
+python -m unittest
+```
+
+The local submission.csv stays outside Git. No leaderboard submission is included.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
