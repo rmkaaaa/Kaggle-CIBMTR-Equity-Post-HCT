@@ -8,4 +8,21 @@ The 28,800 training rows split into 23,040 fitting rows and 5,760 validation row
 
 A pair is comparable when the earlier observation is an event. At equal times an event can be compared with a censored observation. Higher risk should correspond to an earlier event and tied predictions receive half credit. The score is the mean of the six concordance indices minus their population standard deviation.
 
+## Local validation
+
+| Method | Mean C | Group SD | Score |
+|---|---:|---:|---:|
+| Constant | .5000 | .0000 | .5000 |
+| Age | .5812 | .0149 | .5663 |
+| Event indicator | .6561 | .0183 | .6378 |
+| Negative cumulative hazard | .6802 | .0132 | .6670 |
+| Wider trees | .6827 | .0152 | .6675 |
+| Rank blend | .6829 | .0144 | **.6685** |
+
+The Nelson–Aalen curve is estimated on fitting rows only. Its negative value at each follow-up time serves as a proxy target. Censored observations still have unknown event times. Equal-weight percentile ranks combine two hazard fits and the event model. Ranks are batch-relative and cannot be interpreted as survival probabilities.
+
+[Group concordance](groups.csv) ranges from .6706 to .7122 for the blend. The [aggregate scores](scores.csv) come from a single split used for selection. The narrow advantage over wider trees needs replication.
+
+**Итог.** Средний ранг трёх моделей дал лучший результат на отложенной части. Открытый тест содержит три строки и проверяет только формат файла. Сравнение групп не доказывает справедливость модели.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
